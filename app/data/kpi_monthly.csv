@@ -1,0 +1,73 @@
+invoice_year,invoice_month,Channel,orders
+2024,1,In-Store,5077
+2024,1,Mobile App,1151
+2024,1,Online,2571
+2024,2,In-Store,4920
+2024,2,Mobile App,1143
+2024,2,Online,2530
+2024,3,In-Store,6465
+2024,3,Mobile App,1417
+2024,3,Online,3195
+2024,4,In-Store,5974
+2024,4,Mobile App,1318
+2024,4,Online,3047
+2024,5,In-Store,6443
+2024,5,Mobile App,1508
+2024,5,Online,3354
+2024,6,In-Store,6435
+2024,6,Mobile App,1411
+2024,6,Online,3227
+2024,7,In-Store,6179
+2024,7,Mobile App,1458
+2024,7,Online,3104
+2024,8,In-Store,6710
+2024,8,Mobile App,1561
+2024,8,Online,3329
+2024,9,In-Store,6119
+2024,9,Mobile App,1386
+2024,9,Online,3082
+2024,10,In-Store,6583
+2024,10,Mobile App,1518
+2024,10,Online,3422
+2024,11,In-Store,8100
+2024,11,Mobile App,1814
+2024,11,Online,4005
+2024,12,In-Store,9777
+2024,12,Mobile App,2134
+2024,12,Online,5036
+2025,1,In-Store,5114
+2025,1,Mobile App,1584
+2025,1,Online,2894
+2025,2,In-Store,5000
+2025,2,Mobile App,1552
+2025,2,Online,2789
+2025,3,In-Store,6047
+2025,3,Mobile App,2012
+2025,3,Online,3538
+2025,4,In-Store,5692
+2025,4,Mobile App,1912
+2025,4,Online,3208
+2025,5,In-Store,6398
+2025,5,Mobile App,2093
+2025,5,Online,3643
+2025,6,In-Store,5940
+2025,6,Mobile App,1927
+2025,6,Online,3345
+2025,7,In-Store,5873
+2025,7,Mobile App,2037
+2025,7,Online,3411
+2025,8,In-Store,5897
+2025,8,Mobile App,1871
+2025,8,Online,3387
+2025,9,In-Store,5773
+2025,9,Mobile App,1882
+2025,9,Online,3270
+2025,10,In-Store,6625
+2025,10,Mobile App,2160
+2025,10,Online,3743
+2025,11,In-Store,8158
+2025,11,Mobile App,2594
+2025,11,Online,4570
+2025,12,In-Store,8810
+2025,12,Mobile App,2842
+2025,12,Online,4883
