@@ -1,5 +1,3 @@
-# retail-demand-intelligence
-ADSP 31011 Final Project-group 8
 # Retail Demand Intelligence on Databricks
 
 ADSP 31011 Cloud-Native Data Engineering, University of Chicago (MS in Applied Data Science) - Group 8 Final Project.
