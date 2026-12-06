@@ -1,20 +1,20 @@
 """Retail Demand Intelligence dashboard (ADSP 31011 final project).
-
+ 
 Reads pre-exported Gold-layer CSVs from app/data/ - no Databricks connection.
 Sidebar filters (Year, Channel) re-aggregate the data in pandas, so charts and
 their interpretation sentences always match the current selection.
 """
 import calendar
 from pathlib import Path
-
+ 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
+ 
 DATA = Path(__file__).parent / "data"  # works locally and on Community Cloud
-
+ 
 st.set_page_config(page_title="Retail Demand Intelligence", layout="wide")
-
+ 
 # Colour discipline (Session 5): red/green/yellow are reserved for meaning, so
 # channels use a brown / light blue / magenta set; red is used only for
 # the anomaly annotation.
@@ -24,28 +24,28 @@ YEAR_PALETTE = ["#8da0b5", "#1f4e79", "#3b6ea5", "#c3ced9"]
 ALERT = "#c0392b"
 QUIET = "#5b7a99"
 TEMPLATE = "plotly_white"
-
-
+ 
+ 
 @st.cache_data
 def load(name: str) -> pd.DataFrame:
     return pd.read_csv(DATA / f"{name}.csv")
-
-
+ 
+ 
 @st.cache_data
 def loaded_at() -> pd.Timestamp:
     """Timestamp of the last (re)load; resets when the cache is cleared."""
     return pd.Timestamp.now(tz="America/Chicago")
-
-
+ 
+ 
 def ct(ts: pd.Timestamp) -> str:
     """Format a timestamp as Central Time (America/Chicago), seconds included."""
     return f"{ts:%Y-%m-%d %H:%M:%S} Central Time"
-
-
+ 
+ 
 def money(x: float) -> str:
     return f"${x:,.0f}"
-
-
+ 
+ 
 def show(fig, interpretation: str, source: str, note: str | None = None):
     """Render a chart with its interpretation, optional note, and source line."""
     st.plotly_chart(fig)
@@ -53,26 +53,26 @@ def show(fig, interpretation: str, source: str, note: str | None = None):
     if note:
         st.caption(note)
     st.caption(f"Source: {source}")
-
-
+ 
+ 
 st.title("Retail Demand Intelligence")
 st.write(
     "Net revenue, return risk and demand patterns across channels, categories "
     "and regions for the merchandising and operations teams."
 )
-
+ 
 # Refresh lives in the sidebar (Session 5, production pattern 6). on_click runs
 # before the rerun, so the cache is cleared first and the data reloads.
 def refresh():
     st.cache_data.clear()
     st.session_state["just_refreshed"] = True
-
-
+ 
+ 
 st.sidebar.button("Refresh data", on_click=refresh)
 if st.session_state.pop("just_refreshed", False):
     st.toast("Data refreshed")
 st.sidebar.caption(f"Data loaded {ct(loaded_at())}")
-
+ 
 # ----------------------------------------------------------- error state
 try:
     cm = load("channel_month")        # Q1 / Q2 grain: year x month x channel
@@ -90,7 +90,14 @@ except Exception:  # noqa: BLE001
         "Analytics Engineer to re-export the Gold tables."
     )
     st.stop()
-
+ 
+# KPI exports are optional: without them the page still renders, with a note.
+try:
+    km = load("kpi_monthly")   # orders = distinct invoices, year x month x channel
+    ky = load("kpi_yearly")    # distinct identified customers per year
+except Exception:  # noqa: BLE001
+    km = ky = None
+ 
 # ------------------------------------------- filter options come from data
 all_years = sorted(int(y) for y in cm["invoice_year"].unique())
 present = set(cm["Channel"].unique())
@@ -98,7 +105,7 @@ all_channels = [c for c in PREFERRED_CHANNELS if c in present] + sorted(
     present - set(PREFERRED_CHANNELS)
 )
 year_colors = {str(y): YEAR_PALETTE[i % len(YEAR_PALETTE)] for i, y in enumerate(all_years)}
-
+ 
 st.sidebar.header("Filters")
 years = st.sidebar.multiselect("Year", all_years, default=all_years)
 channels = st.sidebar.multiselect("Channel", all_channels, default=all_channels)
@@ -106,7 +113,7 @@ st.sidebar.caption(
     "Year drives Charts 1-6. Channel drives Charts 1, 2, 3 and 6. "
     "Charts 4 and 5 have no channel dimension; Chart 7 always shows the full period."
 )
-
+ 
 # ----------------------------------------------------------- empty state
 if not years or not channels:
     st.info(
@@ -114,29 +121,52 @@ if not years or not channels:
         "sidebar to see the dashboard."
     )
     st.stop()
-
+ 
 y0, y1 = min(years), max(years)
 compare = y0 != y1  # two or more years selected -> year-over-year comparisons
 by_year = cm[cm["invoice_year"].isin(years) & cm["Channel"].isin(channels)]
-
+ 
 # ------------------------------------------------------------------ KPIs
-k1, k2, k3 = st.columns(3)
+# Lead with revenue, orders and customers (Session 5 dashboard guidance).
+k1, k2, k3, k4 = st.columns(4)
 total = by_year["revenue"].sum()
-k1.metric("Net revenue (selection)", money(total))
+delta = None
 if compare:
     r0 = by_year.loc[by_year["invoice_year"] == y0, "revenue"].sum()
     r1 = by_year.loc[by_year["invoice_year"] == y1, "revenue"].sum()
-    k2.metric(f"{y1} vs {y0}", f"{(r1 - r0) / r0:+.1%}")
+    delta = f"{(r1 - r0) / r0:+.1%} ({y1} vs {y0})"
+k1.metric("Net revenue", money(total), delta=delta)
+ 
+if km is not None:
+    o = km[km["invoice_year"].isin(years) & km["Channel"].isin(channels)]
+    orders = int(o["orders"].sum())
+    k2.metric("Orders", f"{orders:,}")
+    k3.metric("Avg order value", f"${total / orders:,.2f}" if orders else "n/a")
 else:
-    k2.metric("Year-over-year", "Select two or more years")
-top_channel = by_year.groupby("Channel")["revenue"].sum().idxmax()
-k3.metric("Largest channel", top_channel)
-
+    k2.metric("Orders", "n/a")
+    k3.metric("Avg order value", "n/a")
+ 
+if ky is not None:
+    c = ky[ky["invoice_year"].isin(years)].sort_values("invoice_year")
+    yrs = " / ".join(str(int(y)) for y in c["invoice_year"])
+    vals = " / ".join(f"{int(v):,}" for v in c["customers"])
+    k4.metric(f"Customers ({yrs})", vals if len(c) else "n/a",
+              help="Distinct identified customers per year; guest checkouts are excluded.")
+else:
+    k4.metric("Customers", "n/a")
+ 
+if km is None or ky is None:
+    st.caption("Order and customer counts are unavailable: kpi_monthly.csv or kpi_yearly.csv "
+               "was not found in app/data/.")
+else:
+    st.caption("Orders = distinct invoices. Customers are counted per year and shown side by side, "
+               "because one customer can buy in both years; they do not change with the Channel filter.")
+ 
 st.divider()
-
+ 
 # ------------------------------------------------- Chart 1 / Chart 2
 c1, c2 = st.columns(2)
-
+ 
 with c1:
     d = by_year.groupby(["Channel", "invoice_year"], as_index=False)["revenue"].sum()
     d["Year"] = d["invoice_year"].astype(str)
@@ -155,7 +185,7 @@ with c1:
         g = growth.idxmax()
         text += f", and {g} grew fastest from {y0} to {y1} ({growth[g]:+.1%})"
     show(fig, text + ".", "retail_gold.retail_analytics (Q1)")
-
+ 
 with c2:
     d = by_year.groupby(["invoice_year", "invoice_month"], as_index=False)["revenue"].sum()
     d["Year"] = d["invoice_year"].astype(str)
@@ -173,10 +203,10 @@ with c2:
         up = int((m[y1] > m[y0]).sum())
         text += f"; {y1} beat {y0} in {up} of {len(m)} months"
     show(fig, text + ".", "retail_gold.retail_analytics (Q2)")
-
+ 
 # ------------------------------------------------- Chart 3 / Chart 4
 c3, c4 = st.columns(2)
-
+ 
 with c3:
     h = hc[hc["invoice_year"].isin(years) & hc["Channel"].isin(channels)]
     d = h.groupby(["invoice_hour", "Channel"], as_index=False)["revenue"].sum()
@@ -195,7 +225,7 @@ with c3:
         ih = hc.loc[hc["Channel"] == "In-Store", "invoice_hour"]
         text += f"; In-Store only trades from {int(ih.min()):02d}:00 to {int(ih.max()):02d}:00"
     show(fig, text + ".", "retail_gold.retail_analytics (Q3)")
-
+ 
 with c4:
     d = (cr[cr["invoice_year"].isin(years)].groupby("Category", as_index=False)["revenue"]
          .sum().nlargest(10, "revenue").sort_values("revenue"))
@@ -215,10 +245,10 @@ with c4:
         "retail_gold.retail_analytics (Q4)",
         note="Responds to Year only: this export has no Channel column.",
     )
-
+ 
 # ------------------------------------------------- Chart 5 / Chart 6
 c5, c6 = st.columns(2)
-
+ 
 with c5:
     s = sp[sp["invoice_year"].isin(years)]
     piv = s.pivot_table(index="Region", columns="StoreType", values="revenue", aggfunc="sum")
@@ -237,7 +267,7 @@ with c5:
         "retail_gold.store_performance (Q5)",
         note="Responds to Year only: store revenue is not split by channel.",
     )
-
+ 
 with c6:
     r = rr[rr["invoice_year"].isin(years) & rr["Channel"].isin(channels)]
     d = r.groupby(["Category", "Channel"], as_index=False)["return_rate"].mean()
@@ -262,7 +292,7 @@ with c6:
              "pre-computed rates, so when several years are selected the app averages them "
              "(unweighted). Colour scale is capped at 25%.",
     )
-
+ 
 # --------------------------------------------------------------- Chart 7
 st.divider()
 w = wa.sort_values("week_start").reset_index(drop=True)
@@ -307,7 +337,7 @@ if not same.empty:
 show(fig, text + ".", "retail_gold.category_trends (Q7)",
      note="Always shows the full period so the anomaly is not hidden by the Year filter. "
           "The grey-blue note marks the recurring December peak season.")
-
+ 
 # ------------------------------------------------------ quiet footer
 st.caption(
     "Data source: Gold-layer exports in app/data/ (retail_gold)  \n"
