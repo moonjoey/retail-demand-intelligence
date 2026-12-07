@@ -646,7 +646,9 @@ SELECT
     ROUND(
         SUM(CAST(is_return AS INT)) / COUNT(*),
         4
-    ) AS return_rate
+    ) AS return_rate,
+    SUM(CAST(is_return AS INT)) AS returned_lines,
+    COUNT(*) AS total_lines
 FROM workspace.retail_gold.retail_analytics
 WHERE Category IS NOT NULL
 GROUP BY
@@ -712,5 +714,68 @@ display(monthly_revenue)
 
 monthly_revenue.toPandas().to_csv(
     f"{EXPORT}/monthly_revenue.csv",
+    index=False
+)
+
+# COMMAND ----------
+
+spark.table("workspace.retail_gold.retail_analytics").printSchema()
+
+# COMMAND ----------
+
+required_cols = [
+    "invoice_year",
+    "invoice_month",
+    "Channel",
+    "InvoiceNo",
+    "CustomerID"
+]
+
+gold_cols = spark.table(
+    "workspace.retail_gold.retail_analytics"
+).columns
+
+for col in required_cols:
+    print(f"{col}: {'EXISTS' if col in gold_cols else 'MISSING'}")
+
+# COMMAND ----------
+
+kpi_monthly = spark.sql("""
+SELECT
+    invoice_year,
+    invoice_month,
+    Channel,
+    COUNT(DISTINCT InvoiceNo) AS orders
+FROM workspace.retail_gold.retail_analytics
+GROUP BY
+    invoice_year,
+    invoice_month,
+    Channel
+ORDER BY
+    invoice_year,
+    invoice_month,
+    Channel
+""")
+
+display(kpi_monthly)
+kpi_monthly.toPandas().to_csv(
+    f"{EXPORT}/kpi_monthly.csv",
+    index=False
+)
+
+# COMMAND ----------
+
+kpi_yearly = spark.sql("""
+SELECT
+    invoice_year,
+    COUNT(DISTINCT CustomerID) AS customers
+FROM workspace.retail_gold.retail_analytics
+GROUP BY invoice_year
+ORDER BY invoice_year
+""")
+
+display(kpi_yearly)
+kpi_yearly.toPandas().to_csv(
+    f"{EXPORT}/kpi_yearly.csv",
     index=False
 )

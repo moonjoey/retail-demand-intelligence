@@ -1,73 +1,73 @@
-invoice_year,Category,Channel,return_rate
-2024,Apparel & Accessories,In-Store,0.1173
-2024,Apparel & Accessories,Mobile App,0.2075
-2024,Apparel & Accessories,Online,0.252
-2024,Electronics Accessories,In-Store,0.0876
-2024,Electronics Accessories,Mobile App,0.1421
-2024,Electronics Accessories,Online,0.1748
-2024,Food & Snacks,In-Store,0.0107
-2024,Food & Snacks,Mobile App,0.0182
-2024,Food & Snacks,Online,0.022
-2024,Garden & Outdoor,In-Store,0.0403
-2024,Garden & Outdoor,Mobile App,0.0817
-2024,Garden & Outdoor,Online,0.0864
-2024,Gifts & Seasonal,In-Store,0.0347
-2024,Gifts & Seasonal,Mobile App,0.0614
-2024,Gifts & Seasonal,Online,0.074
-2024,Health & Wellness,In-Store,0.0342
-2024,Health & Wellness,Mobile App,0.0685
-2024,Health & Wellness,Online,0.0727
-2024,Home Décor,In-Store,0.0542
-2024,Home Décor,Mobile App,0.1024
-2024,Home Décor,Online,0.1161
-2024,Kitchen & Dining,In-Store,0.042
-2024,Kitchen & Dining,Mobile App,0.0688
-2024,Kitchen & Dining,Online,0.0876
-2024,Personal Care,In-Store,0.0305
-2024,Personal Care,Mobile App,0.051
-2024,Personal Care,Online,0.0601
-2024,Pet Supplies,In-Store,0.0282
-2024,Pet Supplies,Mobile App,0.0502
-2024,Pet Supplies,Online,0.0602
-2024,Stationery & Office,In-Store,0.0207
-2024,Stationery & Office,Mobile App,0.0367
-2024,Stationery & Office,Online,0.042
-2024,Toys & Games,In-Store,0.0476
-2024,Toys & Games,Mobile App,0.0865
-2024,Toys & Games,Online,0.1032
-2025,Apparel & Accessories,In-Store,0.1194
-2025,Apparel & Accessories,Mobile App,0.2149
-2025,Apparel & Accessories,Online,0.2461
-2025,Electronics Accessories,In-Store,0.0837
-2025,Electronics Accessories,Mobile App,0.1557
-2025,Electronics Accessories,Online,0.1765
-2025,Food & Snacks,In-Store,0.0092
-2025,Food & Snacks,Mobile App,0.0177
-2025,Food & Snacks,Online,0.0215
-2025,Garden & Outdoor,In-Store,0.0406
-2025,Garden & Outdoor,Mobile App,0.0811
-2025,Garden & Outdoor,Online,0.0848
-2025,Gifts & Seasonal,In-Store,0.0352
-2025,Gifts & Seasonal,Mobile App,0.0581
-2025,Gifts & Seasonal,Online,0.072
-2025,Health & Wellness,In-Store,0.0332
-2025,Health & Wellness,Mobile App,0.0652
-2025,Health & Wellness,Online,0.0725
-2025,Home Décor,In-Store,0.0543
-2025,Home Décor,Mobile App,0.1004
-2025,Home Décor,Online,0.118
-2025,Kitchen & Dining,In-Store,0.043
-2025,Kitchen & Dining,Mobile App,0.0766
-2025,Kitchen & Dining,Online,0.0897
-2025,Personal Care,In-Store,0.0306
-2025,Personal Care,Mobile App,0.0472
-2025,Personal Care,Online,0.0599
-2025,Pet Supplies,In-Store,0.0275
-2025,Pet Supplies,Mobile App,0.0497
-2025,Pet Supplies,Online,0.0582
-2025,Stationery & Office,In-Store,0.0193
-2025,Stationery & Office,Mobile App,0.0386
-2025,Stationery & Office,Online,0.0446
-2025,Toys & Games,In-Store,0.0502
-2025,Toys & Games,Mobile App,0.0816
-2025,Toys & Games,Online,0.1001
+invoice_year,Category,Channel,return_rate,returned_lines,total_lines
+2024,Apparel & Accessories,In-Store,0.1173,3113,26546
+2024,Apparel & Accessories,Mobile App,0.2075,1086,5234
+2024,Apparel & Accessories,Online,0.252,4166,16534
+2024,Electronics Accessories,In-Store,0.0876,1933,22068
+2024,Electronics Accessories,Mobile App,0.1421,640,4505
+2024,Electronics Accessories,Online,0.1748,2415,13819
+2024,Food & Snacks,In-Store,0.0107,232,21697
+2024,Food & Snacks,Mobile App,0.0182,77,4222
+2024,Food & Snacks,Online,0.022,301,13672
+2024,Garden & Outdoor,In-Store,0.0403,682,16914
+2024,Garden & Outdoor,Mobile App,0.0817,279,3417
+2024,Garden & Outdoor,Online,0.0864,897,10385
+2024,Gifts & Seasonal,In-Store,0.0347,954,27526
+2024,Gifts & Seasonal,Mobile App,0.0614,339,5517
+2024,Gifts & Seasonal,Online,0.074,1281,17311
+2024,Health & Wellness,In-Store,0.0342,472,13800
+2024,Health & Wellness,Mobile App,0.0685,194,2831
+2024,Health & Wellness,Online,0.0727,618,8506
+2024,Home Décor,In-Store,0.0542,1431,26400
+2024,Home Décor,Mobile App,0.1024,534,5214
+2024,Home Décor,Online,0.1161,1871,16114
+2024,Kitchen & Dining,In-Store,0.042,1247,29712
+2024,Kitchen & Dining,Mobile App,0.0688,405,5889
+2024,Kitchen & Dining,Online,0.0876,1648,18812
+2024,Personal Care,In-Store,0.0305,663,21749
+2024,Personal Care,Mobile App,0.051,226,4431
+2024,Personal Care,Online,0.0601,819,13627
+2024,Pet Supplies,In-Store,0.0282,428,15180
+2024,Pet Supplies,Mobile App,0.0502,149,2967
+2024,Pet Supplies,Online,0.0602,575,9545
+2024,Stationery & Office,In-Store,0.0207,361,17456
+2024,Stationery & Office,Mobile App,0.0367,126,3431
+2024,Stationery & Office,Online,0.042,455,10831
+2024,Toys & Games,In-Store,0.0476,1091,22926
+2024,Toys & Games,Mobile App,0.0865,400,4623
+2024,Toys & Games,Online,0.1032,1488,14425
+2025,Apparel & Accessories,In-Store,0.1194,3067,25696
+2025,Apparel & Accessories,Mobile App,0.2149,1551,7217
+2025,Apparel & Accessories,Online,0.2461,4411,17925
+2025,Electronics Accessories,In-Store,0.0837,1772,21172
+2025,Electronics Accessories,Mobile App,0.1557,953,6122
+2025,Electronics Accessories,Online,0.1765,2620,14844
+2025,Food & Snacks,In-Store,0.0092,193,20898
+2025,Food & Snacks,Mobile App,0.0177,105,5924
+2025,Food & Snacks,Online,0.0215,320,14863
+2025,Garden & Outdoor,In-Store,0.0406,651,16042
+2025,Garden & Outdoor,Mobile App,0.0811,384,4733
+2025,Garden & Outdoor,Online,0.0848,960,11319
+2025,Gifts & Seasonal,In-Store,0.0352,840,23863
+2025,Gifts & Seasonal,Mobile App,0.0581,402,6916
+2025,Gifts & Seasonal,Online,0.072,1193,16560
+2025,Health & Wellness,In-Store,0.0332,449,13504
+2025,Health & Wellness,Mobile App,0.0652,252,3863
+2025,Health & Wellness,Online,0.0725,679,9363
+2025,Home Décor,In-Store,0.0543,1364,25097
+2025,Home Décor,Mobile App,0.1004,727,7242
+2025,Home Décor,Online,0.118,2095,17760
+2025,Kitchen & Dining,In-Store,0.043,1254,29144
+2025,Kitchen & Dining,Mobile App,0.0766,641,8363
+2025,Kitchen & Dining,Online,0.0897,1815,20237
+2025,Personal Care,In-Store,0.0306,641,20972
+2025,Personal Care,Mobile App,0.0472,285,6034
+2025,Personal Care,Online,0.0599,871,14542
+2025,Pet Supplies,In-Store,0.0275,404,14665
+2025,Pet Supplies,Mobile App,0.0497,214,4309
+2025,Pet Supplies,Online,0.0582,598,10267
+2025,Stationery & Office,In-Store,0.0193,328,16991
+2025,Stationery & Office,Mobile App,0.0386,186,4821
+2025,Stationery & Office,Online,0.0446,533,11949
+2025,Toys & Games,In-Store,0.0502,1111,22132
+2025,Toys & Games,Mobile App,0.0816,519,6359
+2025,Toys & Games,Online,0.1001,1556,15545
