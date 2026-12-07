@@ -269,29 +269,36 @@ with c5:
     )
  
 with c6:
-    r = rr[rr["invoice_year"].isin(years) & rr["Channel"].isin(channels)]
-    d = r.groupby(["Category", "Channel"], as_index=False)["return_rate"].mean()
-    piv = d.pivot(index="Category", columns="Channel", values="return_rate")
-    piv = piv[[c for c in all_channels if c in piv.columns]]
-    fig = px.imshow(
-        piv, text_auto=".1%", aspect="auto", zmin=0, zmax=0.25,
-        color_continuous_scale="Reds",
-        labels={"x": "Sales channel", "y": "Product category", "color": "Return rate"},
-        title="Chart 6 · Return Rate Heatmap", template=TEMPLATE,
-    )
-    fig.update_coloraxes(colorbar_tickformat=".0%")
-    stack = piv.stack()
-    (cat, chn), val = stack.idxmax(), stack.max()
-    chan_avg = d.groupby("Channel")["return_rate"].mean()
-    show(
-        fig,
-        f"{cat} sold via {chn} has the highest return rate ({val:.1%}), and {chan_avg.idxmax()} "
-        f"is the riskiest channel overall (average {chan_avg.max():.1%}).",
-        "retail_gold.retail_analytics (Q6)",
-        note="Return rate = share of sales lines with at least one return. The export holds "
-             "pre-computed rates, so when several years are selected the app averages them "
-             "(unweighted). Colour scale is capped at 25%.",
-    )
+    if not {"returned_lines", "total_lines"} <= set(rr.columns):
+        st.error("Chart 6 needs the returned_lines and total_lines columns in return_rate.csv. "
+                 "Ask the Analytics Engineer to re-export it from the Gold layer.")
+    else:
+        # Filter by Year and Channel first, then pool the counts, so the rate is
+        # sum(returned_lines) / sum(total_lines): the same calculation as Q6.
+        r = rr[rr["invoice_year"].isin(years) & rr["Channel"].isin(channels)]
+        d = r.groupby(["Category", "Channel"], as_index=False)[["returned_lines", "total_lines"]].sum()
+        d["return_rate"] = d["returned_lines"] / d["total_lines"]
+        piv = d.pivot(index="Category", columns="Channel", values="return_rate")
+        piv = piv[[c for c in all_channels if c in piv.columns]]
+        fig = px.imshow(
+            piv, text_auto=".1%", aspect="auto", zmin=0, zmax=0.25,
+            color_continuous_scale="Reds",
+            labels={"x": "Sales channel", "y": "Product category", "color": "Return rate"},
+            title="Chart 6 · Return Rate Heatmap", template=TEMPLATE,
+        )
+        fig.update_coloraxes(colorbar_tickformat=".0%")
+        stack = piv.stack()
+        (cat, chn), val = stack.idxmax(), stack.max()
+        ch = d.groupby("Channel")[["returned_lines", "total_lines"]].sum()
+        chan_rate = ch["returned_lines"] / ch["total_lines"]
+        show(
+            fig,
+            f"{cat} sold via {chn} has the highest return rate ({val:.1%}), and {chan_rate.idxmax()} "
+            f"is the riskiest channel overall ({chan_rate.max():.1%} of its sales lines had a return).",
+            "retail_gold.retail_analytics (Q6)",
+            note="Return rate = returned sales lines ÷ total sales lines, summed after the Year and "
+                 "Channel filters, the same calculation as Q6. Colour scale is capped at 25%.",
+        )
  
 # --------------------------------------------------------------- Chart 7
 st.divider()
